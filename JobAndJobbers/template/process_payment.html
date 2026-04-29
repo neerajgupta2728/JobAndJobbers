@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Process Payment | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Process Payment</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Payment</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="container">
+    <div class="jobint text-center">
+      <h3>Complete Your Payment</h3>
+      <p>Use the PayPal form below to continue.</p>
+      {{ form.render }}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cart | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">My Cart</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Cart</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="container">
+    {% if msg %}
+      <div class="alert alert-info">{{ msg }}</div>
+    {% endif %}
+    {% if not user.is_authenticated %}
+      <div class="alert alert-warning">Please <a href="{% url 'login' %}">login</a> to manage your cart.</div>
+    {% elif items %}
+      <div class="table-responsive">
+        <table class="table cart">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Package</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+              <tr id="row{{ item.id }}">
+                <td><img src="{% static 'jb.png' %}" style="height:100px;width:150px;" class="img-fluid" alt="Package"></td>
+                <td>{{ item.package.get_name_display }}</td>
+                <td>&#8377; {{ item.package.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td><button type="button" class="btn btn-danger" onclick="removeCart('{{ item.id }}')"><i class="fa fa-trash"></i></button></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="p-3"><a href="{% url 'process_payment' %}" class="btn btn-success btn-block btn-sm">Proceed To Pay</a></div>
+    {% else %}
+      <div class="alert alert-danger">Your shopping cart is empty.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function removeCart(id) {
+    $.ajax({
+      url: "{% url 'r_cart' %}",
+      data: { delete_cart: id },
+      success: function () {
+        $("#row" + id).hide();
+      }
+    });
+  }
+</script>
+{% endblock %}

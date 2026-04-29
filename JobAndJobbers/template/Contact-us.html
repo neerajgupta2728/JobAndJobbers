@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Contect-us | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Feedback</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Contact Us</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="row">
+        <div class="col-md-12 column">
+          <div class="title">
+            <span>We Are Here For Your Help</span>
+            <h2>GET IN TOUCH FAST</h2>
+            {% if msg %}
+              <p class="alert alert-success">{{ msg }}</p>
+            {% else %}
+              <p>Use the form below to send feedback or ask questions about the platform.</p>
+            {% endif %}
+          </div>
+        </div>
+        <div class="col-md-4 column">
+          <div class="contact-now">
+            <div class="contact"><span><i class="fa fa-home"></i></span><div class="information"><strong>Address:</strong><p>JobAndJobbers Support Desk</p></div></div>
+            <div class="contact"><span><i class="fa fa-envelope"></i></span><div class="information"><strong>Email Address:</strong><p>support@jobandjobbers.local</p></div></div>
+            <div class="contact"><span><i class="fa fa-phone"></i></span><div class="information"><strong>Phone No:</strong><p>+91 00000 00000</p></div></div>
+          </div>
+        </div>
+        <div class="col-md-8 column">
+          <div class="contact-form">
+            <form method="post" action="{% url 'feedback' %}" name="contactform" id="contactform">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-md-6"><input name="name" type="text" value="{{ user.username }}" placeholder="Your name" {% if user.is_authenticated %}readonly{% endif %}></div>
+                <div class="col-md-6"><input type="text" name="phone" placeholder="Phone number" required></div>
+                <div class="col-md-12"><input name="email" type="email" value="{{ user.email }}" placeholder="Email" {% if user.is_authenticated %}readonly{% endif %}></div>
+                <div class="col-md-6"><input type="text" name="subject" placeholder="Write your subject here" required></div>
+                <div class="col-md-12"><textarea rows="4" name="message" placeholder="Details" required></textarea></div>
+                <div class="col-md-12">
+                  <select class="form-control" name="rate" required>
+                    <option value="poor">Poor</option>
+                    <option value="bad">Bad</option>
+                    <option value="fine">Fine</option>
+                    <option value="very_good">Very Good</option>
+                    <option value="excellent">Excellent</option>
+                  </select>
+                </div>
+                <div class="col-md-12"><button class="button" type="submit" id="submit">Submit Now</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

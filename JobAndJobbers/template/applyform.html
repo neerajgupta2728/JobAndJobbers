@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply For Job | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Apply For Job</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Apply</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="listpgWraper">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 col-md-offset-2">
+        <div class="userccount">
+          <div class="formpanel">
+            <h5>Application Form</h5>
+            {% if not user.is_authenticated %}
+              <div class="alert alert-warning">Please <a href="{% url 'login' %}">login</a> before applying.</div>
+            {% endif %}
+            <form method="post" action="{% url 'Applyform' %}" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-md-6"><div class="formrow"><input type="text" name="username" class="form-control" value="{{ user.username }}" placeholder="Username" readonly></div></div>
+                <div class="col-md-6"><div class="formrow"><input type="email" name="email" class="form-control" value="{{ user.email }}" placeholder="Email" readonly></div></div>
+                <div class="col-md-12">
+                  <div class="formrow">
+                    <select class="form-control" name="jid" required>
+                      <option value="">Select a job</option>
+                      {% for job in jobs %}
+                        <option value="{{ job.id }}">{{ job.name }} - {{ job.category.name }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-12"><div class="formrow"><input type="text" name="qualifi" class="form-control" placeholder="Qualification" required></div></div>
+                <div class="col-md-6"><div class="formrow"><label>Resume</label><input type="file" name="CV" class="form-control" required></div></div>
+                <div class="col-md-6"><div class="formrow"><label>Degree</label><input type="file" name="Degree" class="form-control" required></div></div>
+                <div class="col-md-12"><input type="submit" class="btn" value="Submit Application" {% if not user.is_authenticated %}disabled{% endif %}></div>
+              </div>
+            </form>
+          </div>
+          {% if applications %}
+            <div class="formpanel">
+              <h5>My Applications</h5>
+              <ul class="searchList">
+                {% for application in applications %}
+                  <li><strong>{{ application.job.name }}</strong> - <span>{{ application.qualification }}</span> - <span>{{ application.get_status_display }}</span></li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

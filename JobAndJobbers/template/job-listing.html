@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Jobs | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Job List</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Jobs</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="listpgWraper">
+  <div class="container">
+    <ul class="searchList">
+      {% for job in jobs %}
+        <li>
+          <div class="row">
+            <div class="col-md-10 col-sm-9">
+              <div class="jobimg"><img src="{{ job.image.url }}" alt="{{ job.name }}"></div>
+              <div class="jobinfo">
+                <h3>{{ job.name }}</h3>
+                <div class="companyName">{{ job.category.name }}</div>
+                <div class="location"><label class="fulltime">Positions: {{ job.total_positions }}</label> - <span>&#8377;{{ job.price }}</span></div>
+                <p>{{ job.description|truncatewords:30 }}</p>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+            <div class="col-md-2 col-sm-3">
+              <div class="listbtn"><a href="{% url 'Applyform' %}">Apply Now</a></div>
+            </div>
+          </div>
+        </li>
+      {% empty %}
+        <li><div class="jobint"><p>No jobs are available right now.</p></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

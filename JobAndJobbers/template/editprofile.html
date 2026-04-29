@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Edit Profile</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Edit Profile</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="listpgWraper">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 col-md-offset-2">
+        <div class="userccount">
+          <div class="formpanel">
+            <h5>Update Profile</h5>
+            <form method="post" action="{% url 'editprofile' %}" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-md-12 text-center">
+                  {% if data and data.image %}
+                    <img src="{{ data.image.url }}" alt="Profile picture" class="img-responsive" style="margin: 0 auto 15px; max-height: 180px;">
+                  {% endif %}
+                  <div class="formrow"><input type="file" name="img" class="form-control"></div>
+                </div>
+                <div class="col-md-6"><div class="formrow"><input type="text" class="form-control" name="fname" value="{{ user.first_name }}" placeholder="First name"></div></div>
+                <div class="col-md-6"><div class="formrow"><input type="text" class="form-control" name="lname" value="{{ user.last_name }}" placeholder="Last name"></div></div>
+                <div class="col-md-6"><div class="formrow"><input type="text" class="form-control" name="username" value="{{ user.username }}" placeholder="Username"></div></div>
+                <div class="col-md-6"><div class="formrow"><input type="email" class="form-control" name="email" value="{{ user.email }}" placeholder="Email"></div></div>
+                <div class="col-md-6"><div class="formrow"><input type="text" class="form-control" name="number" value="{% if data %}{{ data.contact }}{% endif %}" placeholder="Contact number"></div></div>
+                <div class="col-md-12"><div class="formrow"><input type="text" class="form-control" name="address" value="{% if data %}{{ data.address }}{% endif %}" placeholder="Address"></div></div>
+                <div class="col-md-12"><input type="submit" class="btn" value="Save Changes"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

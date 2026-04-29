@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">About Us</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>About Us</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="about-wraper">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h2>Our Platform</h2>
+        <p>JobAndJobbers is built to simplify hiring, job discovery, and skill-building. Candidates can discover jobs, employers can post openings, and learners can access study resources from one place.</p>
+        <p>The platform focuses on straightforward workflows: create an account, complete your profile, explore jobs, and apply directly online.</p>
+      </div>
+      <div class="col-md-5">
+        <div class="postimg"><img src="{% static 'images/about-us-img1.jpg' %}" alt="About JobAndJobbers"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="what_we_do">
+    <div class="container">
+      <div class="main-heading">Our process is simple</div>
+      <div class="whatText">Create an account, build your profile, and move directly into applications.</div>
+      <ul class="row whatList">
+        <li class="col-md-4 col-sm-6">
+          <div class="iconWrap"><div class="icon"><i class="fa fa-user" aria-hidden="true"></i></div></div>
+          <h3>Create Account</h3>
+          <p>Join as a candidate or employer with a simple registration flow.</p>
+        </li>
+        <li class="col-md-4 col-sm-6">
+          <div class="iconWrap"><div class="icon"><i class="fa fa-file-text"></i></div></div>
+          <h3>Build Profile</h3>
+          <p>Keep your details updated so employers can evaluate your applications quickly.</p>
+        </li>
+        <li class="col-md-4 col-sm-6">
+          <div class="iconWrap"><div class="icon"><i class="fa fa-briefcase" aria-hidden="true"></i></div></div>
+          <h3>Get Job Ready</h3>
+          <p>Browse openings and study materials, then apply with your documents in place.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="textrow">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="postimg"><img src="{% static 'images/about-us-img2.jpg' %}" alt="JobAndJobbers expertise"></div>
+        </div>
+        <div class="col-md-7">
+          <h2>What We Focus On</h2>
+          <ul class="orderlist">
+            <li>Simple job discovery by category</li>
+            <li>Employer-friendly posting workflow</li>
+            <li>Profile and application management</li>
+            <li>Membership-based premium access</li>
+            <li>Study material and lecture support</li>
+            <li>Direct candidate feedback collection</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Membership Plans | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Membership</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Membership</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="container">
+    <div class="titleTop">
+      <div class="subtitle">Choose A Plan</div>
+      <h3>Membership <span>Packages</span></h3>
+    </div>
+    <div class="row">
+      {% for package in data %}
+        <div class="col-md-4 col-sm-6">
+          <div class="jobint text-center" style="min-height: 320px;">
+            <h4>{{ package.get_name_display }}</h4>
+            <h2>&#8377;{{ package.price }}</h2>
+            <p>{{ package.description }}</p>
+            <form action="{% url 'cart' %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" value="{{ package.id }}" name="pid">
+              <input type="hidden" value="1" name="qty">
+              <button class="applybtn" type="submit">Add To Cart</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-md-12"><div class="jobint"><p>No packages are available right now.</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

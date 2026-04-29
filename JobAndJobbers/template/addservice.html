@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Post a Job | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Post Jobs</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Post Jobs</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="inner-page">
+  <div class="container">
+    <div class="contact-form">
+      <form method="post" action="{% url 'addjob' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6"><input class="form-control" type="file" name="ser_img" required></div>
+          <div class="col-md-6"><input class="form-control" type="text" name="ser_name" placeholder="Designation offered" required></div>
+          <div class="col-md-6">
+            <select class="form-control" name="categ" required>
+              <option value="">Select category</option>
+              {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6"><input class="form-control" type="number" name="jbs" placeholder="Number of jobs offered" required></div>
+          <div class="col-md-6"><input class="form-control" type="number" name="price" placeholder="Price" required></div>
+          <div class="col-md-12"><textarea class="form-control" name="desc" placeholder="Description" rows="5" required></textarea></div>
+          <div class="col-md-12"><button class="button" type="submit">Create Job</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

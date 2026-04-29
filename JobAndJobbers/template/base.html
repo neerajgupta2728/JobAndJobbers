@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}JobAndJobbers{% endblock %}</title>
+  <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+  <link href="{% static 'css/owl.carousel.css' %}" rel="stylesheet">
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+  {% block extra_head %}{% endblock %}
+</head>
+<body{% block body_attrs %}{% endblock %}>
+  <div class="header">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-2 col-sm-3 col-xs-12">
+          <a href="{% url 'HOME' %}" class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="JobAndJobbers logo">
+          </a>
+          <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+          </div>
+          <div class="clearfix"></div>
+        </div>
+        <div class="col-md-10 col-sm-12 col-xs-12">
+          <div class="navbar navbar-default" role="navigation">
+            <div class="navbar-collapse collapse" id="nav-main">
+              <ul class="nav navbar-nav">
+                <li class="{% if request.resolver_match.url_name == 'HOME' %}active{% endif %}"><a href="{% url 'HOME' %}">Home</a></li>
+                <li class="{% if request.resolver_match.url_name == 'video_l' %}active{% endif %}"><a href="{% url 'video_l' %}">Tutorials</a></li>
+                <li class="{% if request.resolver_match.url_name == 'joblist' or request.resolver_match.url_name == 'joblisting' or request.resolver_match.url_name == 'Applyform' %}active{% endif %}"><a href="{% url 'joblist' %}">Jobs</a></li>
+                <li class="{% if request.resolver_match.url_name == 'feedback' %}active{% endif %}"><a href="{% url 'feedback' %}">Feedback</a></li>
+                 <li class="{% if request.resolver_match.url_name == 'aboutus' %}active{% endif %}"><a href="{% url 'aboutus' %}">About Us</a></li>
+                {% if user.is_authenticated %}
+                  <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><a href="{% url 'dashboard' %}">{{ user.username }}</a></li>
+                  <li class="{% if request.resolver_match.url_name == 'editprofile' %}active{% endif %}"><a href="{% url 'editprofile' %}">Profile</a></li>
+                  {% if user.is_staff %}
+                    <li class="{% if request.resolver_match.url_name == 'addjob' %}active postjob{% else %}postjob{% endif %}"><a href="{% url 'addjob' %}">Post a Job</a></li>
+                  {% else %}
+                    <li class="{% if request.resolver_match.url_name == 'price' or request.resolver_match.url_name == 'cart' or request.resolver_match.url_name == 'process_payment' %}active postjob{% else %}postjob{% endif %}"><a href="{% url 'price' %}">Membership</a></li>
+                  {% endif %}
+                  <li><a href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                  <li class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}"><a href="{% url 'login' %}">Login</a></li>
+                  <li class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}"><a href="{% url 'register' %}">Register</a></li>
+                {% endif %}
+              </ul>
+            </div>
+            <div class="clearfix"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% block page_header %}{% endblock %}
+  {% block content %}{% endblock %}
+
+  <div class="footerWrap">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 col-sm-12">
+          <div class="ft-logo"><img src="{% static 'images/logo.png' %}" alt="JobAndJobbers logo"></div>
+          <p>JobAndJobbers connects job seekers, employers, and learning resources in one place.</p>
+          <div class="social">
+            <a href="#" aria-label="Facebook"><i class="fa fa-facebook-square" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa fa-twitter-square" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa fa-youtube-square" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h5>Quick Links</h5>
+          <ul class="quicklinks">
+            <li><a href="{% url 'HOME' %}">Home</a></li>
+            <li><a href="{% url 'joblist' %}">Browse Jobs</a></li>
+            <li><a href="{% url 'video_l' %}">Tutorials</a></li>
+            <li><a href="{% url 'feedback' %}">Feedback</a></li>
+            <li><a href="{% url 'aboutus' %}">About Us</a></li>
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+              <li><a href="{% url 'editprofile' %}">Edit Profile</a></li>
+            {% else %}
+              <li><a href="{% url 'login' %}">Login</a></li>
+              <li><a href="{% url 'register' %}">Create Account</a></li>
+            {% endif %}
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h5>Services</h5>
+          <ul class="quicklinks">
+            <li><a href="{% url 'price' %}">Membership Plans</a></li>
+            <li><a href="{% url 'cart' %}">Cart</a></li>
+            <li><a href="{% url 'Applyform' %}">Apply for Jobs</a></li>
+            {% if user.is_staff %}
+              <li><a href="{% url 'addjob' %}">Post a Job</a></li>
+            {% endif %}
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-12">
+          <h5>Account</h5>
+          <ul class="quicklinks">
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'dashboard' %}">My Dashboard</a></li>
+              <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% else %}
+              <li><a href="{% url 'login' %}">Login</a></li>
+              <li><a href="{% url 'register' %}">Register</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/jquery-2.1.4.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'js/owl.carousel.js' %}"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

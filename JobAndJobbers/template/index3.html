@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Study Material | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="pageTitle">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 col-sm-6">
+        <h1 class="page-heading">Tutorials</h1>
+      </div>
+      <div class="col-md-6 col-sm-6">
+        <div class="breadCrumb"><a href="{% url 'HOME' %}">Home</a> / <span>Tutorials</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section greybg">
+  <div class="container">
+    <div class="titleTop">
+      <div class="subtitle">Learn With Us</div>
+      <h3>Featured <span>Lectures</span></h3>
+    </div>
+    <ul class="jobslist row">
+      {% for lecture in videos %}
+        <li class="col-md-6">
+          <div class="jobint">
+            <video controls style="width: 100%; margin-bottom: 15px;">
+              <source src="{{ lecture.video.url }}" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <h4>{{ lecture.title }}</h4>
+            <p><strong>Teacher:</strong> {{ lecture.teacher }}</p>
+            <p><strong>Subject:</strong> {{ lecture.subject }}</p>
+            <p>{{ lecture.description|truncatewords:24 }}</p>
+          </div>
+        </li>
+      {% empty %}
+        <li class="col-md-12"><div class="jobint"><p>No lectures are available right now.</p></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

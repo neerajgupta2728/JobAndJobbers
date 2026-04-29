@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<!-- Mirrored from www.sharjeelanjum.com/html/jobs-portal/demo/faqs.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 22 May 2021 11:28:20 GMT -->
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Job Portal HTML</title>
+<!-- Fav Icon -->
+<link rel="shortcut icon" href='{% static "favicon.ico" %}'>
+
+<!-- Owl carousel -->
+<link href='{% static "css/owl.carousel.css" %}' rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href='{% static "css/bootstrap.min.css" %}' rel="stylesheet">
+
+<!-- Font Awesome -->
+<link href='{% static "css/font-awesome.css" %}' rel="stylesheet">
+
+<!-- Custom Style -->
+<link href='{% static "css/main.css" %}' rel="stylesheet">
+
+<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+  <script src='{% static "js/html5shiv.min.js" %}'></script>
+  <script src='{% static "js/respond.min.js" %}'></script>
+<![endif]-->
+
+</head>
+<body>
+<!-- Header start -->
+<div class="header">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-2 col-sm-3 col-xs-12"> <a href="index.html" class="logo"><img src='{% static "images/logo.png" %}' alt="" /></a>
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        </div>
+        <div class="clearfix"></div>
+      </div>
+      <div class="col-md-10 col-sm-12 col-xs-12">
+        <div class="navbar navbar-default" role="navigation">
+          <div class="navbar-collapse collapse" id="nav-main">
+            <ul class="nav navbar-nav">
+              <li ><a href="{% url 'HOME' %}">Home </a>
+                
+              </li>
+              <li ><a href="{% url 'joblist' %}">Jobs list</a></li>
+              <li><a href="{% url 'feedback' %}">Contact</a></li>
+              <li><a href="{% url 'aboutus' %}">About us</a></li>
+              <li class="dropdown userbtn"><a href="#"><img src='{% static "images/candidates/01.jpg" %}' alt="" class="userimg" /></a>
+              	 <ul class="dropdown-menu">
+                    <li><a href="{% url 'dashboard' %}"><i class="fa fa-tachometer" aria-hidden="true"></i> Dashboard</a></li>
+                    <li><a href="{% url 'editprofile' %}"><i class="fa fa-pencil" aria-hidden="true"></i> Edit Profilt</a></li>
+                    
+                    <li role="separator" class="divider"></li>
+                    <li><a href="{% url 'logout' %}"><i class="fa fa-sign-out" aria-hidden="true"></i> Logout</a></li>
+                  </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="clearfix"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Header end --> <!-- Page Title start -->
+{% if user.is_superuser %}
+            <h1 class="jumbotron my-3">YOU ARE NOT ALLOWED HERE</h1>
+            {% else %}
+            {% if item|length == 0 %}
+            <div class="container-fluid">
+                <div class="jumbotron alert alert-danger">
+                    &times; Your Shopping Cart is empty !!!
+                </div>
+            </div>
+            {% else %}
+            <div class="content-area">
+                <section class="page-section image breadcrumbs overlay">
+                    <div class="container">
+                        {% if status %}
+                        <h1>{{status}}</h1>
+                        {% else %}
+                        <h1>My Cart ({{item|length}})</h1>
+                        {% endif %}
+                        <ul class="breadcrumb">
+                            <li><a href='{% url "HOME" %}'>"home"</a></li>
+                            <li><a href='{% url "cart" %}'>"Services"</a></li>
+                        </ul>
+                    </div>
+                </section>
+                {% if user.is_authenticated %}
+                {% if msg %}
+                <div class="{{cls}} mt-3">{{msg}}</div>
+                {% endif %}
+                <table class="table cart">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>service Name</th>
+                            <th>service Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in item %}
+                        <tr id="row{{i.id}}">
+                            <td><img src="{% static 'jb.png' %}" style="height:100px;width:150px;"
+                                    class="img-fluid"></td>
+                            <td>{{i.product.name}}</td>
+                            <td> &#8377; <span id="sp{{i.id}}"> {{i.product.price}}</span></td>
+                            <td><a href="{% url 'cart' %}"><i class="btn btn-danger ml-1 fa fa-trash"
+                                        value="remove" onclick="remove('{{i.id}}')"></i></a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+                {% endif %}
+                {% endif %}
+        </div>
+        <div class="p-3">
+          <a href="{% url 'process_payment' %}" class="btn btn-success btn-block btn-sm">PROCEED TO PAY<span id="btamt"></span></a>
+      </div>      
+   
+      <script src='{% static "js/jquery-2.1.4.min.js" %}'></script> 
+      <script src='{% static "js/bootstrap.min.js" %}'></script> 
+      
+      <!-- Owl carousel --> 
+      <script src='{% static "js/owl.carousel.js" %}'></script> 
+      
+      <!-- Custom js --> 
+      <script src='{% static "js/script.js" %}'></script>
+      
+      
+      </body>
+      <script>   function remove(id)
+        {
+          $.ajax(
+            {
+              url:"{% url 'r_cart' %}",
+              data:{delete_cart:id},
+              success:function(data)
+              {
+                $("#row"+id).hide();
+              }
+            }
+          )
+        }</script>
+</html>

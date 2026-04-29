@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | JobAndJobbers{% endblock %}
+
+{% block page_header %}
+<div class="searchwrap">
+  <div class="container">
+    <h3>One million success stories. <span>Start yours today.</span></h3>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section howitwrap">
+  <div class="container">
+    <div class="titleTop">
+      <div class="subtitle">Here You Can Start</div>
+      <h3>How It <span>Works?</span></h3>
+    </div>
+    <ul class="howlist row">
+      <li class="col-md-4 col-sm-4">
+        <div class="iconcircle"><i class="fa fa-user" aria-hidden="true"></i></div>
+        <a href="{% url 'register' %}"><h4>Create An Account</h4></a>
+        <p>Register as a candidate or employer and set up your account in minutes.</p>
+      </li>
+      <li class="col-md-4 col-sm-4">
+        <div class="iconcircle"><i class="fa fa-black-tie" aria-hidden="true"></i></div>
+        <a href="{% url 'joblist' %}"><h4>Search Desired Job</h4></a>
+        <p>Browse the latest openings by category and find roles that match your goals.</p>
+      </li>
+      <li class="col-md-4 col-sm-4">
+        <div class="iconcircle"><i class="fa fa-file-text" aria-hidden="true"></i></div>
+        <a href="{% url 'Applyform' %}"><h4>Send Your Resume</h4></a>
+        <p>Apply directly through the portal and track your applications from your account.</p>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="section greybg">
+  <div class="container">
+    <div class="titleTop">
+      <div class="subtitle">Browse By Category</div>
+      <h3>Featured <span>Categories</span></h3>
+    </div>
+    <ul class="jobslist row">
+      {% for category in categories %}
+        <li class="col-md-6">
+          <div class="jobint">
+            <div class="row">
+              <div class="col-md-2 col-sm-2">
+                {% if category.image %}
+                  <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                {% else %}
+                  <img src="{% static 'images/jobs/jobimg.jpg' %}" alt="{{ category.name }}">
+                {% endif %}
+              </div>
+              <div class="col-md-7 col-sm-7">
+                <h4><a href="{% url 'joblisting' category.id %}">{{ category.name }}</a></h4>
+                <div class="company">{{ category.description|truncatewords:14 }}</div>
+                <div class="jobloc"><label class="fulltime">Open category</label></div>
+              </div>
+              <div class="col-md-3 col-sm-3">
+                <a href="{% url 'joblisting' category.id %}" class="applybtn">Search Now</a>
+              </div>
+            </div>
+          </div>
+        </li>
+      {% empty %}
+        <li class="col-md-12">
+          <div class="jobint">
+            <p>No categories are available right now.</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="viewallbtn"><a href="{% url 'joblist' %}">View All Jobs</a></div>
+  </div>
+</div>
+
+<div class="videowraper section">
+  <div class="container">
+    <div class="titleTop">
+      <div class="subtitle">Learn And Prepare</div>
+      <h3>Watch Our <span>Lectures</span></h3>
+    </div>
+    <p>Explore study material and video sessions to improve your job readiness before you apply.</p>
+    <a href="{% url 'video_l' %}"><i class="fa fa-play-circle-o" aria-hidden="true"></i></a>
+  </div>
+</div>
+{% endblock %}
